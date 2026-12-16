@@ -1,16 +1,16 @@
-# StackDNA  /  Transfer cost studio
+# StackDNA  /  Bandwidth cost lab
 
 **How much would a lighter page save?** Compare two bandwidth bills using your own traffic, page weight and transfer price.
 
-[Watch the captioned tour](./tour.mp4) · [Calculation](#calculation) · [Run locally](#run-locally)
+[Watch the 36-second example](https://stackdna-orcin.vercel.app/tour.mp4) · [Calculation](#calculation) · [Run locally](#run-locally)
 
 ![StackDNA showing a sample monthly saving of $153](./preview.jpg)
 
 ## Calculation
  
-Choose **$ USD** or **£ GBP** beside Traffic model. Each currency keeps its own rate while the tab is open. Switching currencies does not convert prices. Replace the sample rate with the amount on your bill.
+Choose **$ USD** or **£ GBP** beside Your traffic. Each currency keeps its own rate while the tab is open. Switching currencies does not convert prices. Replace the sample rate with the amount on your bill.
 
-The tour follows a shop paying £0.07 per GB. Shrinking a 3 MB page to 1.8 MB saves £126 a month at 1.5 million views. A £250 project breaks even in about two months.
+The tour follows a shop paying £0.07 per GB. Shrinking a 3 MB page to 1.8 MB saves £126 a month at 1.5 million views. A £250 project breaks even in about two months. With only a 5% reduction, the same project ends year one £61 behind. Enter a one-off cost to compare both outcomes.
 
 
 ![Animated data flow from traffic inputs through browser calculations to CSV](./flow.svg)
