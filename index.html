@@ -1,18 +1,19 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StackDNA · Transfer cost studio</title>
 <link rel="stylesheet" href="style.css">
-<header><strong><svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="#75f9ce" stroke-width="3"><path d="M2 10 16 3 30 10 16 17Z M2 16 16 23 30 16 M2 22 16 29 30 22"/></svg> StackDNA</strong><nav><a href="#studio">Studio</a><a href="#flow">How it works</a></nav><button id="watch">▶　Watch example</button></header>
-<main id="studio"><section><canvas aria-hidden="true"></canvas><small>BANDWIDTH COST LAB</small><h1>Lighter pages<span>.</span> Lower bills<span>.</span></h1>See when reducing page size pays for itself.</section>
-<div class="grid"><article><div class="row"><b>Your traffic</b><select id="currency" aria-label="Billing currency"><option value="USD">$ USD</option><option value="GBP">£ GBP</option></select><button id="reset">↺　Reset</button></div>
+<header><strong><i>///</i> StackDNA</strong><nav><a href="#studio">Studio</a><a href="#flow">Architecture</a></nav><button id="watch">▶　Watch tour</button></header>
+<main id="studio"><section><canvas aria-hidden="true"></canvas><small>01　/　TRANSFER COST STUDIO</small><h1>What could you save<span>?</span></h1>Estimate how much shrinking your web pages could cut your bandwidth bill.</section>
+<div class="grid"><article><div class="row"><b>Traffic model</b><select id="currency" aria-label="Billing currency"><option value="USD">$ USD</option><option value="GBP">£ GBP</option></select><button id="reset">↺　Reset</button></div>
 <div id="inputs"></div><div class="hint">Use your provider’s rate in the selected currency. Sample rates are independent. No FX conversion.</div></article>
-<article class="results"><div class="row"><small>TRANSFER SAVINGS</small><select id="period" aria-label="Time period"><option value="1">Monthly</option><option value="12">Annual</option></select></div>
+<article class="results"><div class="row"><small>ESTIMATED SAVINGS</small><select id="period" aria-label="Time period"><option value="1">Monthly</option><option value="12">Annual</option></select></div>
 <div id="amount" aria-live="polite"></div>
 <div id="caption"></div>
 <div class="row">Current cost <b id="before"></b></div><div class="bar"></div>
-<div class="row">Projected cost <b id="after"></b></div><div class="bar" id="newbar"></div>
+<div class="row">After optimisation <b id="after"></b></div><div class="bar" id="newbar"></div>
 <div class="row bottom"><small><span id="code">USD</span>　/　FLAT RATE</small><button id="save">Export CSV　↓</button></div></article></div>
 <article class="pay"><div><small>ONE-OFF PROJECT COST</small><label><span id="unit">$</span><input id="budget" type="number" min="0" max="10000000" step="0.01" aria-label="Project cost" value="250"></label></div><div><small>TIME TO BREAK EVEN</small><div id="time"></div></div><div><small>FIRST-YEAR NET SAVINGS</small><div id="net"></div></div></article>
 <p>Start with the sample values or enter your own. Use average billable MB per view after caching. Estimates exclude free allowances, taxes and tiered pricing.</p>
-<article id="flow"><small>METHOD</small><h2>From traffic to cost</h2><img src="flow.svg" alt="Inputs pass through a local calculation to the report."><div id="math"></div><p>All calculations run in this tab. Annual estimates assume twelve identical months. Payback divides the one-off cost by monthly savings. First-year net savings subtract the project cost from twelve months of savings.</p></article>
+<article id="flow"><small>02　/　ARCHITECTURE</small><h2>From traffic to cost</h2><img src="flow.svg" alt="Inputs pass through a local calculation to the report."><div id="math"></div><p>All calculations run in this tab. Annual estimates assume twelve identical months. Payback divides the one-off cost by monthly savings. First-year net savings subtract the project cost from twelve months of savings.</p></article>
 <footer>StackDNA　 /　 Local calculations <a href="https://github.com/SativusCrocus/StackDNA">GitHub ↗</a></footer></main>
-<dialog><button id="closeTour">Close ×</button><video controls playsinline preload="none" src="tour.mp4" poster="preview.jpg" aria-label="How a shop can estimate bandwidth savings from compressing images"></video></dialog>
+<dialog><button id="closeTour">Close ×</button><video controls playsinline preload="none" src="tour.mp4" aria-label="How a shop can estimate bandwidth savings from compressing images"></video></dialog>
 <script src="studio.js"></script></html>
+

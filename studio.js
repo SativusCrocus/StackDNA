@@ -58,22 +58,14 @@ $('#closeTour').onclick=()=>$('dialog').close()
 $('dialog').onclose=()=>$('video').pause()
 render()
 const c=$('canvas'),ctx=c.getContext('2d')
-c.width=1400;c.height=500
-const gradient=ctx.createLinearGradient(0,0,1400,0)
-;['#0a101900','#54e6cb','#91ffe1','#79b6ff','#a899fa','#0a101900'].forEach((color,i)=>gradient.addColorStop(i/5,color))
-ctx.strokeStyle=gradient
-for(let j=0;j<56;j++){
- ctx.beginPath()
- for(let i=0;i<=700;i++){
- const x=i/700,t=j/55,phase=x*8+t*2.9
- const y=253+134*Math.sin(phase)+58*Math.cos(x*13-t*3)+32*(t-.5)
- ctx.lineTo(i*2,y)
- if(i%55===j%7&&j%7===0){
- ctx.fillStyle=j%14?'#bbacff':'#abffed'
- ctx.fillRect(i*2-2,y-2,4,4)
+c.width=900;c.height=450
+for(let i=0;i<115;i++){
+ const x=2+i*7.8,t=i*.082,r=Math.min(1,i/18,(115-i)/16),y=238-35*Math.cos(t*.7)
+ ctx.strokeStyle='rgba(38,65,57,'+r*.28+')'
+ ctx.beginPath();ctx.moveTo(x,y-130*Math.sin(t));ctx.lineTo(x,y+130*Math.sin(t));ctx.stroke()
+ for(let j=-1;j<=1;j+=2){
+ ctx.beginPath();ctx.fillStyle=j===1?'#fd5924':'#1d4036'
+ ctx.arc(x,y+j*130*Math.sin(t),r*(5+3*j*Math.cos(t)),0,7);ctx.fill()
  }
- }
- ctx.globalAlpha=.42+.3*Math.sin(j*.27)
- ctx.lineWidth=j%8?1.25:3
- ctx.stroke()
 }
+
