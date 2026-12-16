@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StackDNA · Transfer cost studio</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><i>///</i> StackDNA</strong><nav><a href="#studio">Studio</a><a href="#flow">Architecture</a></nav><button id="watch">▶　Watch tour</button></header>
+<main id="studio"><section><canvas aria-hidden="true"></canvas><small>01　/　TRANSFER COST STUDIO</small><h1>Make every byte count<span>.</span></h1>Estimate what a lighter page could save on your monthly bandwidth bill.</section>
+<div class="grid"><article><div class="row"><b>Traffic model</b><button id="reset">↺　Reset</button></div>
+<div id="inputs"></div></article>
+<article class="results"><div class="row"><small>ESTIMATED SAVINGS</small><select aria-label="Time period"><option value="1">Monthly</option><option value="12">Annual</option></select></div>
+<div id="amount" aria-live="polite"></div>
+<div id="caption"></div>
+<div class="row">Current cost <b id="before"></b></div><div class="bar"></div>
+<div class="row">After optimisation <b id="after"></b></div><div class="bar" id="newbar"></div>
+<div class="row bottom"><small>USD　/　FLAT RATE</small><button id="save">Export CSV　↓</button></div></article></div>
+<p>Start with the sample values or enter your own. Use average billable MB per view after caching. Estimates exclude free allowances, taxes and tiered pricing.</p>
+<article id="flow"><small>02　/　ARCHITECTURE</small><h2>From traffic to cost</h2><img src="flow.svg" alt="Inputs pass through a local calculation to the report."><div id="math"></div><p>All calculations run in this tab. Annual estimates assume twelve identical months. CSV exports keep the unrounded values.</p></article>
+<footer>StackDNA　 /　 Local calculations <a href="https://github.com/SativusCrocus/StackDNA">GitHub ↗</a></footer></main>
+<dialog><button id="closeTour">Close ×</button><video controls playsinline preload="none" src="tour.mp4" aria-label="Silent walkthrough of the sample model, annual savings and architecture"></video></dialog>
+<script src="studio.js"></script></html>

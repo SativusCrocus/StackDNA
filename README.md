@@ -1,0 +1,34 @@
+# StackDNA  /  Transfer cost studio
+
+**How much would a lighter page save?** Compare two bandwidth bills using your own traffic, page weight and transfer price.
+
+[Watch the captioned tour](./tour.mp4) · [Calculation](#calculation) · [Run locally](#run-locally)
+
+![StackDNA showing a sample monthly saving of $153](./preview.jpg)
+
+## Calculation
+
+![Animated data flow from traffic inputs through browser calculations to CSV](./flow.svg)
+
+At 1.5 million monthly views, a 3 MB page transfers 4,500 decimal GB. At $0.085 per GB, the monthly charge is $382.50. Cutting page weight by 40% saves **$153 per month**.
+
+| Input | What to use |
+| --- | --- |
+| Views | Monthly page loads, including repeat visits |
+| MB per view | Average billable transfer after caching |
+| Reduction | Share of transferred bytes you expect to remove |
+| USD per GB | Your marginal transfer rate |
+
+Annual mode multiplies one month by twelve. Compare the CSV with your provider invoice before budgeting. Minimum commitments, allowances, taxes and volume tiers can change the outcome.
+
+## Run locally
+
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open [localhost](http://127.0.0.1:8000).
+
+The static edition uses plain HTML, CSS and JavaScript. Inputs stay in memory. The browser generates the CSV on demand. No account, API key, domain probe or billing integration is included.
+
+## Verify a change
+
+1. Reset the studio and check the monthly saving is $153.00.
+2. Set reduction to 70% and select Annual. Confirm $3,213.00 saved against $4,590.00.
+3. Export CSV and check the revised cost is $1,377. Set reduction to zero and confirm savings disappear.
