@@ -7,6 +7,11 @@
 ![StackDNA showing a sample monthly saving of $153](./preview.jpg)
 
 ## Calculation
+ 
+Choose **$ USD** or **£ GBP** beside Traffic model. Each currency keeps its own rate while the tab is open. Switching currencies does not convert prices. Replace the sample rate with the amount on your bill.
+
+The tour follows a shop paying £0.07 per GB. Shrinking a 3 MB page to 1.8 MB saves £126 a month at 1.5 million views. A £250 project breaks even in about two months.
+
 
 ![Animated data flow from traffic inputs through browser calculations to CSV](./flow.svg)
 
@@ -17,7 +22,7 @@ At 1.5 million monthly views, a 3 MB page transfers 4,500 decimal GB. At $0.085 
 | Views | Monthly page loads, including repeat visits |
 | MB per view | Average billable transfer after caching |
 | Reduction | Share of transferred bytes you expect to remove |
-| USD per GB | Your marginal transfer rate |
+| USD or GBP per GB | Your marginal transfer rate |
 
 Annual mode multiplies one month by twelve. Compare the CSV with your provider invoice before budgeting. Minimum commitments, allowances, taxes and volume tiers can change the outcome.
 
