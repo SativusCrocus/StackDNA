@@ -3,15 +3,17 @@
 <header><strong><i>///</i> StackDNA</strong><nav><a href="#studio">Studio</a><a href="#flow">Architecture</a></nav><button id="watch">▶　Watch tour</button></header>
 <main id="studio"><section><canvas aria-hidden="true"></canvas><small>01　/　TRANSFER COST STUDIO</small><h1>What could you save<span>?</span></h1>Estimate how much shrinking your web pages could cut your bandwidth bill.</section>
 <div class="grid"><article><div class="row"><b>Traffic model</b><select id="currency" aria-label="Billing currency"><option value="USD">$ USD</option><option value="GBP">£ GBP</option></select><button id="reset">↺　Reset</button></div>
-<div id="inputs"></div><div class="hint">Use your provider’s rate in the selected currency. Sample rates are independent. No FX conversion.</div></article>
+<div id="inputs"></div><label for="s3">Rate per GB <span id="rateCode">USD</span><input id="s3" type="number" step="any" min="0" value="0.085" required></label>
+<label for="free">Free GB per month<input id="free" type="number" min="0" step="any" value="0" required></label>
+<div class="hint">Use your provider’s rate in the selected currency. Enter only the unused allowance available to this traffic. No FX conversion.</div></article>
 <article class="results"><div class="row"><small>ESTIMATED SAVINGS</small><select id="period" aria-label="Time period"><option value="1">Monthly</option><option value="12">Annual</option></select></div>
 <div id="amount" aria-live="polite"></div>
-<div id="caption"></div>
+<div id="caption"></div><div id="assumption" aria-live="polite"></div>
 <div class="row">Current cost <b id="before"></b></div><div class="bar"></div>
 <div class="row">After optimisation <b id="after"></b></div><div class="bar" id="newbar"></div>
 <div class="row bottom"><small><span id="code">USD</span>　/　FLAT RATE</small><button id="save">Export CSV　↓</button></div></article></div>
 <article class="pay"><div><small>ONE-OFF PROJECT COST</small><label><span id="unit">$</span><input id="budget" type="number" min="0" max="10000000" step="0.01" aria-label="Project cost" value="250"></label></div><div><small>TIME TO BREAK EVEN</small><div id="time"></div></div><div><small>FIRST-YEAR NET SAVINGS</small><div id="net"></div></div></article>
-<p>Start with the sample values or enter your own. Use average billable MB per view after caching. Estimates exclude free allowances, taxes and tiered pricing.</p>
+<p>Start with the sample values or enter your own. Use average MB per view after caching, before deducting the allowance. Estimates exclude minimum charges, taxes and tiered pricing.</p>
 <article id="flow"><small>02　/　ARCHITECTURE</small><h2>From traffic to cost</h2><img src="flow.svg" alt="Inputs pass through a local calculation to the report."><div id="math"></div><p>All calculations run in this tab. Annual estimates assume twelve identical months. Payback divides the one-off cost by monthly savings. First-year net savings subtract the project cost from twelve months of savings.</p></article>
 <footer>StackDNA　 /　 Local calculations <a href="https://github.com/SativusCrocus/StackDNA">GitHub ↗</a></footer></main>
 <dialog><button id="closeTour">Close ×</button><video controls playsinline preload="none" src="tour.mp4" aria-label="How a shop can estimate bandwidth savings from compressing images"></video></dialog>

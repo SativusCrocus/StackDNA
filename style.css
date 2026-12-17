@@ -10,3 +10,9 @@
 .pay label{justify-content:start}
 #budget{width:75%;background:none;font:inherit;color:inherit;border:none;border-bottom:1px dashed #85928b;margin:0 0 0 4px}
 @media(max-width:740px){.pay{display:block}.pay>div{width:100%;border:0;padding:12px 0}}
+#s3,#free{width:38%;margin:0;padding:9px;border:1px solid #c6cec9;border-radius:7px;background:#f5f6f1;text-align:right;font:bold 16px monospace;color:#162421}
+#rateCode{color:#57665e;margin-right:auto;padding-left:6px}
+#caption{margin-bottom:10px}
+#assumption{font-size:14px;color:#dfede6;border-left:3px solid #ff956e;padding-left:12px;margin-bottom:24px}
+.results,.grid>article{min-width:0;overflow-wrap:anywhere}
+#save:disabled{opacity:.55;cursor:default}

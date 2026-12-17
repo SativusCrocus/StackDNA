@@ -22,7 +22,10 @@ At 1.5 million monthly views, a 3 MB page transfers 4,500 decimal GB. At $0.085 
 | Views | Monthly page loads, including repeat visits |
 | MB per view | Average billable transfer after caching |
 | Reduction | Share of transferred bytes you expect to remove |
-| USD or GBP per GB | Your marginal transfer rate |
+| USD or GBP per GB | Your flat transfer rate, including rates above 0.30 |
+| Free GB per month | Remaining monthly allowance available to this traffic |
+
+Subtract the allowance separately from each monthly usage figure, flooring both at zero. Multiply the difference in billable GB by the rate. The tour assumes zero free GB.
 
 Annual mode multiplies one month by twelve. Compare the CSV with your provider invoice before budgeting. Minimum commitments, allowances, taxes and volume tiers can change the outcome.
 

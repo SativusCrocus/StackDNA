@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:3}), symbol=()=>$('#currency').value==='GBP'?'£':'$', cash=n=>(n<0?'−':'')+symbol()+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
-const fields=[['Monthly page views',10000,10000000,10000,1500000,''],['Data per page view',0.1,10,.1,3,' MB'],['Page size reduction',0,100,1,40,'%'],['Rate per GB',0,.3,.001,.085,' USD']]
+const fields=[['Monthly page views',10000,10000000,10000,1500000,''],['Data per page view',0.1,10,.1,3,' MB'],['Page size reduction',0,100,1,40,'%']]
 const sliders=fields.map(([title,min,max,step,value,unit],i)=>{
  const label=document.createElement('label'),input=document.createElement('input')
  Object.assign(input,{type:'range',min,max,step,value,id:'s'+i})
@@ -13,41 +13,59 @@ const sliders=fields.map(([title,min,max,step,value,unit],i)=>{
 const rates={USD:0.085,GBP:0.07}
 let csv,active='USD'
 const budgets={USD:'250',GBP:'250'}
-$('#budget').oninput=render
+$('#s3').oninput=$('#free').oninput=$('#budget').oninput=render
 function render(){
  const code=$('#currency').value
  if(code!==active){$('#budget').value=budgets[code];active=code}
  budgets[code]=$('#budget').value
  $('#unit').textContent=symbol()
  $('#code').textContent=code
- fields[3][5]=' '+code
- rates[code]=+sliders[3].value
- const [views,mb,pct,rate]=sliders.map((s,i)=>{
+ $('#rateCode').textContent=code
+ rates[code]=$('#s3').value
+ const rate=+rates[code],free=+$('#free').value
+ const [views,mb,pct]=sliders.map((s,i)=>{
  s.style.setProperty('--fill',100*(s.value-s.min)/(s.max-s.min)+'%')
  s.previousSibling.lastChild.value=fmt(+s.value)+fields[i][5]
  return +s.value
  })
- const months=+$('#period').value,gb=views*mb/1000*months,cost=gb*rate,saved=cost*pct/100
+ const months=+$('#period').value
+ // Work in monthly GB first so the allowance resets every month.
+ const gb=views*Math.round(mb*10)/10000
+ const reduced=views*Math.round(mb*10)*(100-pct)/1000000
+ const billable=Math.max(0,gb-free), revised=Math.max(0,reduced-free)
+ const cost=billable*rate*months,after=revised*rate*months
+ const saved=(billable-revised)*rate*months
+ if(!$('#s3').validity.valid || !$('#free').validity.valid || !Number.isFinite(rate*gb*12)){
+  for(const id of ['amount','before','after','net','time']) $('#'+id).textContent='—'
+  $('#assumption').textContent='Enter a valid non-negative rate and monthly allowance.'
+  $('#caption').textContent=$('#math').textContent=''
+  $('.bar').style.width=$('#newbar').style.width='0%'
+  $('#save').disabled=true
+  return
+ }
  $('#amount').textContent=cash(saved)
- $('#caption').textContent=fmt(gb*pct/100)+' GB less transfer  ·  '+pct+'% reduction'
+ $('#caption').textContent=fmt((gb-reduced)*months)+' GB less transfer  ·  '+pct+'% reduction'
+ const note=!billable?'Usage is within the free allowance.':!rate?'The transfer rate is zero.':!revised?'Projected transfer costs nothing.':''
+ $('#assumption').textContent='Flat rate of '+symbol()+rate+' per GB after '+free+' free GB each month. '+note
  $('#before').textContent=cash(cost)
- $('#after').textContent=cash(cost-saved)
- $('#newbar').style.width=(100-pct)+'%'
- $('#math').textContent=fmt(views)+' views × '+mb+' MB ÷ 1,000 × '+months+' mo = '+fmt(gb)+' GB → '+fmt(gb)+' GB × '+symbol()+rate+' × '+pct+'% = '+cash(saved)
+ $('#after').textContent=cash(after)
+ $('.bar').style.width=cost?'100%':'0%'
+ $('#newbar').style.width=(cost?100*after/cost:0)+'%'
+ $('#math').textContent=fmt(gb)+' → '+fmt(reduced)+' GB/month. After the allowance, '+fmt(billable)+' → '+fmt(revised)+' billable GB/month. Savings over '+months+' mo = '+cash(saved)
  const valid=$('#budget').validity.valid && $('#budget').value!==''
  const project=+$('#budget').value,monthly=saved/months,net=monthly*12-project
  const time=project===0?0:monthly>0?project/monthly:Infinity
  $('#net').textContent=valid?cash(net):'—'
  $('#time').textContent=!valid?'Check cost':time===0?'Immediate':!isFinite(time)?'No payback':time<.1?'< 0.1 months':fmt(+time.toFixed(1))+' months'
  $('#save').disabled=!valid
- csv='monthly_views,MB_per_view,reduction_percent,USD_per_GB,months,current_USD,revised_USD,saved_USD,project_USD,year_one_net_USD\n'.replaceAll('USD',code)+[views,mb,pct,rate,months,cost,cost-saved,saved,project,net].map(n=>Number(n.toPrecision(13))).join(',')
+ csv='monthly_views,MB_per_view,reduction_percent,USD_per_GB,months,current_USD,revised_USD,saved_USD,project_USD,year_one_net_USD,free_GB_per_month,current_billable_GB_per_month,revised_billable_GB_per_month\n'.replaceAll('USD',code)+[views,mb,pct,rate,months,cost,after,saved,project,net,free,billable,revised].map(n=>Number(n.toPrecision(13))).join(',')
 }
 $('#currency').onchange=()=>{
- sliders[3].value=rates[$('#currency').value]
+ $('#s3').value=rates[$('#currency').value]
  render()
 }
 $('#period').onchange=render
-$('#reset').onclick=()=>{$('#budget').value='250';sliders.forEach((s,i)=>s.value=fields[i][4]);sliders[3].value=$('#currency').value==='GBP'?.07:.085;$('#period').value=1;render()}
+$('#reset').onclick=()=>{$('#free').value='0';$('#budget').value='250';sliders.forEach((s,i)=>s.value=fields[i][4]);$('#s3').value=$('#currency').value==='GBP'?.07:.085;$('#period').value=1;render()}
 $('#save').onclick=()=>{
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
